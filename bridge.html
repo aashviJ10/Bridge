@@ -96,9 +96,15 @@ document.querySelectorAll(".opts").forEach(function(g){
 function render(){
  if(!pick.who||!pick.topic)return;
  var who=pick.who.toLowerCase();
+ var tip;
+ if(pick.who==="No one"){
+  tip="That's okay. It can help to write down how you feel first, then show it to someone when you're ready. Even a short note counts.";
+ } else {
+  tip="Pick a quiet moment with "+who+", and it's okay to write it down first or send it as a message.";
+ }
  document.getElementById("out").innerHTML=
  "<strong>Try saying:</strong><br>“Can we talk for a few minutes? "+starters[pick.topic]+" I don't need you to fix it, I just want you to listen first.”"+
- "<br><br><strong>Tips:</strong> Pick a quiet moment with "+who+", and it's okay to write it down first or send it as a message.";
+ "<br><br><strong>Tips:</strong> "+tip;
 }
 </script>
 </body>
