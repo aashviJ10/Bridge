@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bridge – a first step toward talking to someone</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--text:#1f2a37;--muted:#5b6675;--accent:#bfadcc;--accent2:#e8f2f6;--line:#e2ddd2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171c22;--card:#1f262e;--text:#eef1f4;--muted:#a3adb9;--accent:#bfadcc;--accent2:#22313b;--line:#2d3640}}
+:root[data-theme="dark"]{--bg:#171c22;--card:#1f262e;--text:#eef1f4;--muted:#a3adb9;--accent:#6bb6d3;--accent2:#22313b;--line:#2d3640}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:2.2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;margin:2em 0 .6em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:620px}
+.pill{display:inline-block;background:var(--accent2);color:var(--accent);padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:.2em 0 .3em;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 14px;border-radius:14px;max-width:85%}
+.kid{align-self:flex-end;background:var(--accent);color:#fff}
+.bot{align-self:flex-start;background:var(--accent2)}
+.tool label{display:block;font-weight:600;margin:12px 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:99px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+#out{margin-top:16px;background:var(--accent2);border-radius:12px;padding:16px;min-height:60px}
+.safe{background:#fdecec;color:#7a1f1f;border-radius:14px;padding:18px;margin-top:2em}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .safe{background:#3a2326;color:#f3c9cc}}
+:root[data-theme="dark"] .safe{background:#3a2326;color:#f3c9cc}
+footer{margin-top:3em;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<span class="pill">A concept project</span>
+<h1>Bridge: a first step toward talking to someone</h1>
+<p class="lead">Growing up with screens, social media and constant pressure is hard. Not everyone is ready to talk to a counsellor or a parent. Bridge is an AI that listens first, then helps kids find the words to talk to the people who can actually help.</p>
+
+<h2>What makes Bridge different</h2>
+<div class="grid">
+<div class="card"><h3>🌉 It's a bridge, not a destination</h3><p>Bridge never tries to "fix" anything. It's just AI. Real solutions come from real people.</p></div>
+<div class="card"><h3>👂 It listens without judging</h3><p>A calm place to say what's going on, at your own pace, with no pressure.</p></div>
+<div class="card"><h3>🗣️ It helps you start the talk</h3><p>Bridge helps you pick a trusted adult and work out what to say.</p></div>
+</div>
+
+<h2>How a conversation might go</h2>
+<div class="chat" aria-label="Example conversation">
+<div class="msg kid">I feel like everyone online is better than me.</div>
+<div class="msg bot">That sounds really heavy. Thanks for telling me. How long has it felt like this?</div>
+<div class="msg kid">Months. I don't want to tell my mom, she'll freak out.</div>
+<div class="msg bot">That makes sense to worry about. I can't fix this, but someone who knows you can help. Want to work out one small thing to say to her, or to a teacher you trust?</div>
+</div>
+
+<h2>Try it: build a conversation starter</h2>
+<div class="card tool">
+<label id="l1">Who feels safest to talk to?</label>
+<div class="opts" data-key="who" role="group" aria-labelledby="l1">
+<button>A parent</button><button>A teacher</button><button>The school counsellor</button><button>An older sibling</button>
+</div>
+<label id="l2">What's it about?</label>
+<div class="opts" data-key="topic" role="group" aria-labelledby="l2">
+<button>Feeling left out</button><button>Stress from school</button><button>Something online</button><button>I don't know how to explain it</button>
+</div>
+<div id="out">Pick one option from each group and your starter will show up here.</div>
+</div>
+
+<div class="safe">
+<strong>Safety first.</strong> If you or someone you know is in danger or thinking about self-harm, tell an adult right now and call your local emergency number. Bridge always shows this and never replaces a real person.
+</div>
+
+<footer>Bridge is a student concept project. It is not a medical or counselling service.</footer>
+</main>
+<script>
+var pick={who:null,topic:null};
+var starters={
+"Feeling left out":"I've been feeling left out lately and it's been getting to me.",
+"Stress from school":"School has been feeling like too much and I'm stressed.",
+"Something online":"Something has been happening online that's bothering me.",
+"I don't know how to explain it":"I've been feeling off and I don't know how to explain it yet."
+};
+document.querySelectorAll(".opts").forEach(function(g){
+ g.addEventListener("click",function(e){
+  if(e.target.tagName!=="BUTTON")return;
+  g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed","false")});
+  e.target.setAttribute("aria-pressed","true");
+  pick[g.dataset.key]=e.target.textContent;
+  render();
+ });
+});
+function render(){
+ if(!pick.who||!pick.topic)return;
+ var who=pick.who.toLowerCase();
+ document.getElementById("out").innerHTML=
+ "<strong>Try saying:</strong><br>“Can we talk for a few minutes? "+starters[pick.topic]+" I don't need you to fix it, I just want you to listen first.”"+
+ "<br><br><strong>Tips:</strong> Pick a quiet moment with "+who+", and it's okay to write it down first or send it as a message.";
+}
+</script>
+</body>
+</html>
