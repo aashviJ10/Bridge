@@ -14,7 +14,11 @@ Bridge is a concept website that can help mentally disturbed or stressed childre
 
 
 ## What I changed
-
+-I changed the color themes from dark to Lilac
+-I added new buttons of the people a kid can be the most comfortable in talking to
+- I added new buttons to what problems a child can be possibly facing and wants to talk about
+- I corrected the broken button tags
+- I added the various different types of answers for each problem and every person who the child feels safe talking to.
 
 
 1. Download or clone this repository.
