@@ -8,15 +8,14 @@ Bridge is a concept website that can help mentally disturbed or stressed childre
 
 - A conversation example banner that shoes what a conversation in the website can look like.
 - Sentence starters that can help the child start a conversation.
-  
+- The sentence starter tab includes buttons of what problems a child can be facing and who are they the most comfortable in talking to.
+- A safety notice that helps a kid immediately inform an adult in the case of an emergency.
+- This website works both on desktop and mobile
+
 
 ## What I changed
 
-- **Changed the color theme.** I replaced the original blue accent colors with a lilac palette in the CSS variables, and fixed the dark mode colors separately so the theme matches in both light and dark mode.
-- **Added new conversation starter options.** I added "A friend" and "No one" to the "Who feels safest to talk to?" row, and "Problems at home" to the "What's it about?" row, so more kids can find an option that fits them.
-- **Fixed broken button code.** My new options first showed up as plain text because the `<button>` tags were missing or had stray `>` characters. I corrected the HTML so every option displays as a proper button.
-- **Fixed the "undefined" bug.** Clicking "Problems at home" showed "undefined" because it had no matching entry in the `starters` list in the JavaScript. I added its sentence to the list and removed text that had landed in the wrong place on the page.
-## Run locally
+
 
 1. Download or clone this repository.
 2. Open `bridge.html` in a modern browser.
