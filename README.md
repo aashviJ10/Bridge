@@ -6,11 +6,9 @@ Bridge is a concept website that can help mentally disturbed or stressed childre
 
 ## Features
 
-- A sample conversation showing how the AI listens and then points toward a trusted adult.
-- A conversation starter tool: pick who you'd talk to and what it's about, and get words to start the talk.
-- Options for a parent, teacher, counsellor, older sibling, friend or no one.
-- A safety box that tells kids to get an adult's help in an emergency.
-- Works on desktop and mobile, in light and dark mode.
+- A conversation example banner that shoes what a conversation in the website can look like.
+- Sentence starters that can help the child start a conversation.
+  
 
 ## What I changed
 
